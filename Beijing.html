@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京1950年代城市规划大讨论</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --background-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            position: relative;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 语言切换按钮 */
+        .lang-toggle {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .lang-toggle:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .lang-container {
+            display: flex;
+            align-items: center;
+        }
+
+        /* 响应式导航 */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+        }
+
+        /* 主标题区域 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* 内容区域 */
+        .content-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--secondary-color);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* 对比布局 */
+        .comparison-grid {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-item {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comparison-item .advantages {
+            color: #27ae60;
+        }
+
+        .comparison-item .disadvantages {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* 时间轴 */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 0 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-marker {
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-content {
+                margin-left: 3rem;
+                margin-right: 0;
+            }
+            
+            .timeline-marker {
+                left: 20px;
+            }
+        }
+
+        /* 表格样式 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: var(--background-light);
+        }
+
+        /* 引用样式 */
+        .quote {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            position: relative;
+            font-style: italic;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            opacity: 0.3;
+        }
+
+        /* 标签样式 */
+        .tag {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 0.2rem;
+        }
+
+        .tag.accent {
+            background: var(--accent-color);
+        }
+
+        .tag.success {
+            background: #27ae60;
+        }
+
+        /* 统计数据 */
+        .stats-grid {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                flex-direction: column;
+            }
+        }
+
+        /* 结论区域 */
+        .conclusion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .conclusion h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .conclusion-points {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .conclusion-point {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .conclusion-points {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* 高亮样式 */
+        .highlight {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-left: 4px solid var(--accent-color);
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-city"></i> <span id="logo-text">北京1950年代城市规划大讨论</span>
+                </div>
+                <div class="lang-container">
+                    <button class="lang-toggle" id="langToggle">中文 / English</button>
+                    <button class="nav-toggle" onclick="toggleNav()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#background" class="nav-link" id="nav-background">历史背景</a></li>
+                    <li><a href="#problems" class="nav-link" id="nav-problems">旧城问题</a></li>
+                    <li><a href="#proposals" class="nav-link" id="nav-proposals">规划方案</a></li>
+                    <li><a href="#analysis" class="nav-link" id="nav-analysis">成败分析</a></li>
+                    <li><a href="#legacy" class="nav-link" id="nav-legacy">历史影响</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主标题区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1 id="hero-title">Heritage or Modernization?</h1>
+            <p id="hero-subtitle">北京1950年代城市规划大讨论的历史启示</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- 历史背景 -->
+        <section id="background" class="content-section" data-aos="fade-up">
+            <h2 class="section-title">
+                <i class="fas fa-history"></i>
+                <span id="section-background">历史背景</span>
+            </h2>
+            
+            <div class="card">
+                <h3 id="card-title-1">明清古都的城市结构</h3>
+                <p id="card-p1">1949年和平解放后，北京作为新中国的首都面临严峻挑战。大量机构涌入，办公和住宅空间严重短缺，违章建筑遍布各处。这座拥有近600年历史的古都，其核心问题在于：<strong>中央行政区域应建在何处？</strong></p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">200</span>
+                        <div class="stat-label" id="stat-label-1">万人口（1949年）</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">41</span>
+                        <div class="stat-label" id="stat-label-2">公里城墙系统</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3.31</span>
+                        <div class="stat-label" id="stat-label-3">㎡人均居住面积</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2.85</span>
+                        <div class="stat-label" id="stat-label-4">万人/km²人口密度</div>
+                    </div>
+                </div>
+                
+                <p id="card-p2">旧城基础设施严重落后：排水系统陈旧，供水供电不稳定。同时，城墙和瓮城设计严重制约交通，狭窄的城门成为日常拥堵点。工业基础薄弱，1949年工业产值仅1.677亿元，仅为上海的1/15，是典型的消费型城市。</p>
+            </div>
+        </section>
+
+        <!-- 旧城结构问题 -->
+        <section id="problems" class="content-section" data-aos="fade-up">
+            <h2 class="section-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="section-problems">旧城结构的不足</span>
+            </h2>
+            
+            <div class="card">
+                <h3 id="card-title-2">基础设施严重落后</h3>
+                <p id="card-p3">1949年的北京面临着严峻的城市建设挑战。排水系统陈旧，供水供电不稳定，人均居住面积仅3.31平方米，远低于现代标准。</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-content">
+                            <h4 id="timeline-title-1">交通拥堵</h4>
+                            <p id="timeline-p1">城墙和瓮城设计严重制约交通，狭窄的城门成为日常拥堵点</p>
+                        </div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-content">
+                            <h4 id="timeline-title-2">住房危机</h4>
+                            <p id="timeline-p2">人口密度达2.85万人/km²，近三分之一工人缺乏住房</p>
+                        </div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-content">
+                            <h4 id="timeline-title-3">工业基础薄弱</h4>
+                            <p id="timeline-p3">工业产值仅1.677亿元，仅为上海的1/15，是典型的消费型城市</p>
+                        </div>
+                        <div class="timeline-marker"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 规划方案对比 -->
+        <section id="proposals" class="content-section" data-aos="fade-up">
+            <h2 class="section-title">
+                <i class="fas fa-balance-scale"></i>
+                <span id="section-proposals">两大规划方案</span>
+            </h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-item" data-aos="fade-right">
+                    <h4>
+                        <i class="fas fa-dove"></i>
+                        <span id="proposal-title-1">梁陈方案（1950年）</span>
+                    </h4>
+                    <p id="proposal-desc-1">由梁思成（"中国现代建筑之父"）与陈占祥提出，核心理念是<strong>"新旧分离，完整保护"</strong>。</p>
+                    <p id="proposal-core-1"><strong>核心主张：</strong></p>
+                    <ul id="proposal-points-1">
+                        <li id="proposal-point-1">将中央行政区域设在西郊公主坟-月坛一带</li>
+                        <li id="proposal-point-2">将旧城整体保护为"历史博物馆"</li>
+                        <li id="proposal-point-3">保留城墙，改造为环城公园</li>
+                        <li id="proposal-point-4">功能分区明确：行政、工业、文化、商业、住宅分离</li>
+                    </ul>
+                    <p id="proposal-reasons-1"><strong>核心理由：</strong></p>
+                    <ul id="proposal-reasons-list-1">
+                        <li id="proposal-reason-1"><strong>遗产价值优先</strong>：北京旧城是独特的艺术杰作，建设即意味着破坏</li>
+                        <li id="proposal-reason-2"><strong>经济账</strong>：改造旧城基础设施的成本高于在西郊新建</li>
+                        <li id="proposal-reason-3"><strong>长远考虑</strong>：为城市发展预留空间，避免拥堵</li>
+                    </ul>
+                    <span class="tag success" id="tag-1">保护传统文化</span>
+                    <span class="tag" id="tag-2">功能分区合理</span>
+                </div>
+                
+                <div class="comparison-item" data-aos="fade-left">
+                    <h4>
+                        <i class="fas fa-industry"></i>
+                        <span id="proposal-title-2">苏联方案（1949年）</span>
+                    </h4>
+                    <p id="proposal-desc-2">由苏联专家主导，核心理念是<strong>"以旧城为中心进行现代化"</strong>。</p>
+                    <p id="proposal-core-2"><strong>核心主张：</strong></p>
+                    <ul id="proposal-points-2">
+                        <li id="proposal-point-5">中央行政区域设在天安门广场及旧城中心</li>
+                        <li id="proposal-point-6">利用现有城市基础设施进行现代化改造</li>
+                        <li id="proposal-point-7">拓宽长安街至100米，拆除部分城墙</li>
+                        <li id="proposal-point-8">采用民族形式建筑，体现社会主义特色</li>
+                    </ul>
+                    <p id="proposal-reasons-2"><strong>核心理由：</strong></p>
+                    <ul id="proposal-reasons-list-2">
+                        <li id="proposal-reason-4"><strong>政治考量</strong>：天安门已是新政权象征，行政中心应在此彰显合法性</li>
+                        <li id="proposal-reason-5"><strong>经济现实</strong>：利用现有基础设施可更快、更经济地建设</li>
+                        <li id="proposal-reason-6"><strong>务实主义</strong>：立即满足办公需求，同时改善旧城居民生活条件</li>
+                    </ul>
+                    <span class="tag" id="tag-3">利用现有资源</span>
+                    <span class="tag accent" id="tag-4">经济效率高</span>
+                </div>
+            </div>
+
+            <div class="highlight" data-aos="zoom-in">
+                <strong id="highlight-title">被忽视的经济账另一面：</strong>
+                <span id="highlight-content">梁陈方案假设"不建设=老城可维持"，但现实是即使不新增行政功能，老城自身的现代化（水电、排污、道路）也迫在眉睫，同样需要巨资。国家无力同时负担"西郊新城"和"旧城现代化"。将行政中心置于旧城，是用一份钱同时解决行政办公和推动旧城改造的唯一现实选择。</span>
+            </div>
+
+            <div class="quote" data-aos="zoom-in">
+                <span id="quote-text">梁思成曾说："北京的城墙堪称世界上最伟大的艺术杰作之一。"然而，这一历史瑰宝最终还是在1957年被拆除，为城市现代化让路。</span>
+            </div>
+        </section>
+
+        <!-- 成败分析 -->
+        <section id="analysis" class="content-section" data-aos="fade-up">
+            <h2 class="section-title">
+                <i class="fas fa-search"></i>
+                <span id="section-analysis">成败原因分析</span>
+            </h2>
+            
+            <div class="card">
+                <h3 id="card-title-3">梁陈方案的优势与劣势</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th id="table-th-1">方面</th>
+                            <th id="table-th-2">优势</th>
+                            <th id="table-th-3">劣势</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="table-td-1"><strong>文化保护</strong></td>
+                            <td id="table-td-2">完整保留旧城历史风貌</td>
+                            <td id="table-td-3">政治敏感性不足</td>
+                        </tr>
+                        <tr>
+                            <td id="table-td-4"><strong>城市规划</strong></td>
+                            <td id="table-td-5">功能分区科学合理</td>
+                            <td id="table-td-6">经济成本过高</td>
+                        </tr>
+                        <tr>
+                            <td id="table-td-7"><strong>经济效益</strong></td>
+                            <td id="table-td-8">长期可持续发展</td>
+                            <td id="table-td-9">初期投资巨大</td>
+                        </tr>
+                        <tr>
+                            <td id="table-td-10"><strong>政治因素</strong></td>
+                            <td id="table-td-11">体现现代文明理念</td>
+                            <td id="table-td-12">被认为脱离群众</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3 id="card-title-4">最终选择的政治经济考量</h3>
+                <p id="card-p4">1950年代的新中国面临着多重压力：</p>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4><i class="fas fa-flag"></i> <span id="grid-title-1">政治因素</span></h4>
+                        <ul id="grid-list-1">
+                            <li id="grid-item-1">抗美援朝战争即将爆发，国防费占财政48%</li>
+                            <li id="grid-item-2">将中央政府设在象征性的天安门广场周围，是对巩固新政权的政治宣言</li>
+                            <li id="grid-item-3">迁往日本侵华时期规划的西郊新市区，极易被解读为"轻视旧城人民"</li>
+                            <li id="grid-item-4">梁思成和陈占祥对政治复杂性理解不足</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <h4><i class="fas fa-coins"></i> <span id="grid-title-2">经济因素</span></h4>
+                        <ul id="grid-list-2">
+                            <li id="grid-item-5">国家资源有限，无法同时承担两个大型项目</li>
+                            <li id="grid-item-6">旧城改造是更紧迫的需求</li>
+                            <li id="grid-item-7">利用现有基础设施可更快、更经济地建设</li>
+                            <li id="grid-item-8">将行政中心置于旧城，是用一份钱同时解决行政办公和推动旧城改造的唯一现实选择</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 id="card-title-5">梁陈方案为何失败？</h3>
+                
+                <h4 id="sub-title-1">压倒性的政治逻辑</h4>
+                <p id="sub-p1">抗美援朝战争即将爆发，国防费占财政48%，国家没有时间和财力用20年在西郊建设新"首都"。将中央政府设在象征性的天安门广场周围，是对巩固新政权的政治宣言。</p>
+                <p id="sub-p2">迁往日本侵华时期规划的西郊新市区，极易被解读为"轻视旧城人民"，在政治上极为不利。</p>
+                
+                <h4 id="sub-title-2">旧城现代化成本被忽视</h4>
+                <p id="sub-p3">如前所述，国家资源有限，无法同时承担两个大型项目。旧城改造是更紧迫的需求。</p>
+                
+                <h4 id="sub-title-3">理想与现实的冲突</h4>
+                <p id="sub-p4">梁思成和陈占祥对政治复杂性理解不足。例如，他们仅将天安门广场视为"广场"或"庆典中心"，而非至高无上的政治象征。</p>
+                <p id="sub-p5">在冷战背景下，将中央机关集中在西郊存在重大防空安全风险。</p>
+                
+                <div class="quote" data-aos="zoom-in">
+                    <span id="quote-text-2">"北京的城墙堪称世界上最伟大的艺术杰作之一。" —— 梁思成</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 历史影响 -->
+        <section id="legacy" class="content-section" data-aos="fade-up">
+            <h2 class="section-title">
+                <i class="fas fa-seedling"></i>
+                <span id="section-legacy">历史影响与现代启示</span>
+            </h2>
+            
+            <div class="card">
+                <h3 id="card-title-6">短期影响</h3>
+                <p id="card-p5">1957年15座城门被拆除，行政中心确立在旧城，工业区布局在东西郊外。这一选择虽然解决了当时的住房问题，但也埋下了城市发展的隐患。</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">15</span>
+                        <div class="stat-label" id="stat-label-5">座城门被拆除</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1957</span>
+                        <div class="stat-label" id="stat-label-6">年城门拆除</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">22,849</span>
+                        <div class="stat-label" id="stat-label-7">人/km²（2009年密度）</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 id="card-title-7">长期发展影响</h3>
+                <p id="card-p6">单中心发展模式导致了严重的城市病：</p>
+                
+                <ul id="long-term-list">
+                    <li id="long-term-li-1"><strong>交通拥堵：</strong>2009年核心区域人口密度达22,849人/km²</li>
+                    <li id="long-term-li-2"><strong>住房紧张：</strong>1950年代以来持续的人口增长压力</li>
+                    <li id="long-term-li-3"><strong>环境污染：</strong>工业与居住混杂，环境质量下降</li>
+                    <li id="long-term-li-4"><strong>文化损失：</strong>不可逆转的历史建筑拆除</li>
+                </ul>
+                
+                <p id="card-p7">近年来，北京通过建设副中心、环城高速公路、卫星城等方式逐步缓解这些问题，但梁思成的预言似乎正在成为现实。</p>
+            </div>
+
+            <div class="card">
+                <h3 id="card-title-8">现代应对策略</h3>
+                <p id="card-p8">近年来，北京通过建设副中心、环城高速公路、卫星城等方式逐步缓解这些问题。城市结构从"单中心扩张"向"多核心发展"转变，形成了"中心轴线+环线+多核心"的格局。</p>
+                
+                <div class="conclusion-points">
+                    <div class="conclusion-point">
+                        <h4><i class="fas fa-landmark"></i> <span id="conclusion-title-1">历史启示</span></h4>
+                        <p id="conclusion-p1"><strong>城市规划首先是政治和社会问题，其次才是技术和美学问题。</strong></p>
+                        <p id="conclusion-p2">历史的遗憾往往源于"鱼与熊掌不可兼得"的无奈，但也为后人的反思与改进提供了镜子。</p>
+                    </div>
+                    
+                    <div class="conclusion-point">
+                        <h4><i class="fas fa-leaf"></i> <span id="conclusion-title-2">真正的智慧</span></h4>
+                        <p id="conclusion-p3">任何规划都无法脱离具体的历史情境和资源约束。北京1950年代的选择是在特定历史条件下不可避免的，它并非遗产保护的彻底失败，而是开启了一条通过利用寻求平衡的复杂转型之路。</p>
+                    </div>
+                    
+                    <div class="conclusion-point">
+                        <h4><i class="fas fa-globe"></i> <span id="conclusion-title-3">发展平衡</span></h4>
+                        <p id="conclusion-p4"><strong>真正的智慧在于在不同发展阶段寻求新的平衡：</strong>从"拆旧建新"到"保护性更新"，再到"疏解非首都功能"，体现了在发展中不断调整保护与发展关系的努力。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote" data-aos="zoom-in">
+                <span id="quote-text-3">"你们一定会后悔！到时候再盖的就是假古董！" —— 梁思成的预言</span>
+            </div>
+        </section>
+
+        <!-- 现代启示 -->
+        <section class="content-section" data-aos="fade-up">
+            <h2 class="section-title">
+                <i class="fas fa-lightbulb"></i>
+                <span id="section-insight">现代启示与思考</span>
+            </h2>
+            
+            <div class="conclusion-points">
+                <div class="conclusion-point">
+                    <h4><i class="fas fa-landmark"></i> <span id="insight-title-1">文化遗产保护</span></h4>
+                    <p id="insight-p1">需要前瞻性规划，平衡保护与发展的关系，公众参与至关重要</p>
+                </div>
+                
+                <div class="conclusion-point">
+                    <h4><i class="fas fa-leaf"></i> <span id="insight-title-2">可持续发展</span></h4>
+                    <p id="insight-p2">功能分区、多中心结构、生态保护是现代城市规划的核心理念</p>
+                </div>
+                
+                <div class="conclusion-point">
+                    <h4><i class="fas fa-globe"></i> <span id="insight-title-3">国际经验</span></h4>
+                    <p id="insight-p3">罗马、京都、福州三坊七巷等案例提供了不同模式的借鉴</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 结论 -->
+    <section class="conclusion">
+        <div class="container">
+            <h2 data-aos="fade-up" id="conclusion-title-main">历史的启示</h2>
+            <p data-aos="fade-up" data-aos-delay="200" id="conclusion-content">
+                北京1950年代的城市规划大讨论是一面镜子，反映了现代化进程中文化遗产保护与城市发展之间的永恒矛盾。
+                这一历史选择告诉我们：城市规划不仅是技术问题，更是政治、经济、社会和文化因素的综合考量。
+                真正的智慧在于找到保护与发展之间的平衡点，为子孙后代留下既有文化底蕴又充满活力的城市空间。
+            </p>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p id="footer-text">&copy; 2400011605 YeNan，PKU | 历史的教训值得我们永远铭记</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 初始化AOS动画
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // 导航栏切换
+        function toggleNav() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // 关闭移动端菜单
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // 窗口调整时关闭菜单
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.getElementById('navMenu').classList.remove('active');
+            }
+        });
+
+        // 中英文内容映射
+        const translations = {
+            'zh': {
+                'logo-text': '北京1950年代城市规划大讨论',
+                'nav-background': '历史背景',
+                'nav-problems': '旧城问题',
+                'nav-proposals': '规划方案',
+                'nav-analysis': '成败分析',
+                'nav-legacy': '历史影响',
+                'hero-title': 'Heritage or Modernization?',
+                'hero-subtitle': '北京1950年代城市规划大讨论的历史启示',
+                'section-background': '历史背景',
+                'card-title-1': '明清古都的城市结构',
+                'card-p1': '1949年和平解放后，北京作为新中国的首都面临严峻挑战。大量机构涌入，办公和住宅空间严重短缺，违章建筑遍布各处。这座拥有近600年历史的古都，其核心问题在于：<strong>中央行政区域应建在何处？</strong>',
+                'stat-label-1': '万人口（1949年）',
+                'stat-label-2': '公里城墙系统',
+                'stat-label-3': '㎡人均居住面积',
+                'stat-label-4': '万人/km²人口密度',
+                'card-p2': '旧城基础设施严重落后：排水系统陈旧，供水供电不稳定。同时，城墙和瓮城设计严重制约交通，狭窄的城门成为日常拥堵点。工业基础薄弱，1949年工业产值仅1.677亿元，仅为上海的1/15，是典型的消费型城市。',
+                'section-problems': '旧城结构的不足',
+                'card-title-2': '基础设施严重落后',
+                'card-p3': '1949年的北京面临着严峻的城市建设挑战。排水系统陈旧，供水供电不稳定，人均居住面积仅3.31平方米，远低于现代标准。',
+                'timeline-title-1': '交通拥堵',
+                'timeline-p1': '城墙和瓮城设计严重制约交通，狭窄的城门成为日常拥堵点',
+                'timeline-title-2': '住房危机',
+                'timeline-p2': '人口密度达2.85万人/km²，近三分之一工人缺乏住房',
+                'timeline-title-3': '工业基础薄弱',
+                'timeline-p3': '工业产值仅1.677亿元，仅为上海的1/15，是典型的消费型城市',
+                'section-proposals': '两大规划方案',
+                'proposal-title-1': '梁陈方案（1950年）',
+                'proposal-desc-1': '由梁思成（"中国现代建筑之父"）与陈占祥提出，核心理念是<strong>"新旧分离，完整保护"</strong>。',
+                'proposal-core-1': '核心主张：',
+                'proposal-point-1': '将中央行政区域设在西郊公主坟-月坛一带',
+                'proposal-point-2': '将旧城整体保护为"历史博物馆"',
+                'proposal-point-3': '保留城墙，改造为环城公园',
+                'proposal-point-4': '功能分区明确：行政、工业、文化、商业、住宅分离',
+                'proposal-reasons-1': '核心理由：',
+                'proposal-reason-1': '<strong>遗产价值优先</strong>：北京旧城是独特的艺术杰作，建设即意味着破坏',
+                'proposal-reason-2': '<strong>经济账</strong>：改造旧城基础设施的成本高于在西郊新建',
+                'proposal-reason-3': '<strong>长远考虑</strong>：为城市发展预留空间，避免拥堵',
+                'tag-1': '保护传统文化',
+                'tag-2': '功能分区合理',
+                'proposal-title-2': '苏联专家方案（1949年）',
+                'proposal-desc-2': '由苏联专家主导，核心理念是<strong>"以旧城为中心进行现代化"</strong>。',
+                'proposal-core-2': '核心主张：',
+                'proposal-point-5': '中央行政区域设在天安门广场及旧城中心',
+                'proposal-point-6': '利用现有城市基础设施进行现代化改造',
+                'proposal-point-7': '拓宽长安街至100米，拆除部分城墙',
+                'proposal-point-8': '采用民族形式建筑，体现社会主义特色',
+                'proposal-reasons-2': '核心理由：',
+                'proposal-reason-4': '<strong>政治考量</strong>：天安门已是新政权象征，行政中心应在此彰显合法性',
+                'proposal-reason-5': '<strong>经济现实</strong>：利用现有基础设施可更快、更经济地建设',
+                'proposal-reason-6': '<strong>务实主义</strong>：立即满足办公需求，同时改善旧城居民生活条件',
+                'tag-3': '利用现有资源',
+                'tag-4': '经济效率高',
+                'highlight-title': '被忽视的经济账另一面：',
+                'highlight-content': '梁陈方案假设"不建设=老城可维持"，但现实是即使不新增行政功能，老城自身的现代化（水电、排污、道路）也迫在眉睫，同样需要巨资。国家无力同时负担"西郊新城"和"旧城现代化"。将行政中心置于旧城，是用一份钱同时解决行政办公和推动旧城改造的唯一现实选择。',
+                'quote-text': '梁思成曾说："北京的城墙堪称世界上最伟大的艺术杰作之一。"然而，这一历史瑰宝最终还是在1957年被拆除，为城市现代化让路。',
+                'section-analysis': '梁陈方案为何失败？',
+                'card-title-3': '梁陈方案的优势与劣势',
+                'table-th-1': '方面',
+                'table-th-2': '优势',
+                'table-th-3': '劣势',
+                'table-td-1': '<strong>文化保护</strong>',
+                'table-td-2': '完整保留旧城历史风貌',
+                'table-td-3': '政治敏感性不足',
+                'table-td-4': '<strong>城市规划</strong>',
+                'table-td-5': '功能分区科学合理',
+                'table-td-6': '经济成本过高',
+                'table-td-7': '<strong>经济效益</strong>',
+                'table-td-8': '长期可持续发展',
+                'table-td-9': '初期投资巨大',
+                'table-td-10': '<strong>政治因素</strong>',
+                'table-td-11': '体现现代文明理念',
+                'table-td-12': '被认为脱离群众',
+                'card-title-4': '最终选择的政治经济考量',
+                'card-p4': '1950年代的新中国面临着多重压力：',
+                'grid-title-1': '政治因素',
+                'grid-item-1': '抗美援朝战争即将爆发，国防费占财政48%',
+                'grid-item-2': '将中央政府设在象征性的天安门广场周围，是对巩固新政权的政治宣言',
+                'grid-item-3': '迁往日本侵华时期规划的西郊新市区，极易被解读为"轻视旧城人民"',
+                'grid-item-4': '梁思成和陈占祥对政治复杂性理解不足',
+                'grid-title-2': '经济因素',
+                'grid-item-5': '国家资源有限，无法同时承担两个大型项目',
+                'grid-item-6': '旧城改造是更紧迫的需求',
+                'grid-item-7': '利用现有基础设施可更快、更经济地建设',
+                'grid-item-8': '将行政中心置于旧城，是用一份钱同时解决行政办公和推动旧城改造的唯一现实选择',
+                'card-title-5': '梁陈方案为何失败？',
+                'sub-title-1': '压倒性的政治逻辑',
+                'sub-p1': '抗美援朝战争即将爆发，国防费占财政48%，国家没有时间和财力用20年在西郊建设新"首都"。将中央政府设在象征性的天安门广场周围，是对巩固新政权的政治宣言。',
+                'sub-p2': '迁往日本侵华时期规划的西郊新市区，极易被解读为"轻视旧城人民"，在政治上极为不利。',
+                'sub-title-2': '旧城现代化成本被忽视',
+                'sub-p3': '如前所述，国家资源有限，无法同时承担两个大型项目。旧城改造是更紧迫的需求。',
+                'sub-title-3': '理想与现实的冲突',
+                'sub-p4': '梁思成和陈占祥对政治复杂性理解不足。例如，他们仅将天安门广场视为"广场"或"庆典中心"，而非至高无上的政治象征。',
+                'sub-p5': '在冷战背景下，将中央机关集中在西郊存在重大防空安全风险。',
+                'quote-text-2': '"北京的城墙堪称世界上最伟大的艺术杰作之一。" —— 梁思成',
+                'section-legacy': '历史影响与现代启示',
+                'card-title-6': '短期影响',
+                'card-p5': '1957年15座城门被拆除，行政中心确立在旧城，工业区布局在东西郊外。这一选择虽然解决了当时的住房问题，但也埋下了城市发展的隐患。',
+                'stat-label-5': '座城门被拆除',
+                'stat-label-6': '年城门拆除',
+                'stat-label-7': '人/km²（2009年密度）',
+                'card-title-7': '长期发展影响',
+                'card-p6': '单中心发展模式导致了严重的城市病：',
+                'long-term-li-1': '<strong>交通拥堵：</strong>2009年核心区域人口密度达22,849人/km²',
+                'long-term-li-2': '<strong>住房紧张：</strong>1950年代以来持续的人口增长压力',
+                'long-term-li-3': '<strong>环境污染：</strong>工业与居住混杂，环境质量下降',
+                'long-term-li-4': '<strong>文化损失：</strong>不可逆转的历史建筑拆除',
+                'card-p7': '近年来，北京通过建设副中心、环城高速公路、卫星城等方式逐步缓解这些问题，但梁思成的预言似乎正在成为现实。',
+                'card-title-8': '现代应对策略',
+                'card-p8': '近年来，北京通过建设副中心、环城高速公路、卫星城等方式逐步缓解这些问题。城市结构从"单中心扩张"向"多核心发展"转变，形成了"中心轴线+环线+多核心"的格局。',
+                'conclusion-title-1': '历史启示',
+                'conclusion-p1': '<strong>城市规划首先是政治和社会问题，其次才是技术和美学问题。</strong>',
+                'conclusion-p2': '历史的遗憾往往源于"鱼与熊掌不可兼得"的无奈，但也为后人的反思与改进提供了镜子。',
+                'conclusion-title-2': '真正的智慧',
+                'conclusion-p3': '任何规划都无法脱离具体的历史情境和资源约束。北京1950年代的选择是在特定历史条件下不可避免的，它并非遗产保护的彻底失败，而是开启了一条通过利用寻求平衡的复杂转型之路。',
+                'conclusion-title-3': '发展平衡',
+                'conclusion-p4': '<strong>真正的智慧在于在不同发展阶段寻求新的平衡：</strong>从"拆旧建新"到"保护性更新"，再到"疏解非首都功能"，体现了在发展中不断调整保护与发展关系的努力。',
+                'quote-text-3': '"你们一定会后悔！到时候再盖的就是假古董！" —— 梁思成的预言',
+                'section-insight': '现代启示与思考',
+                'insight-title-1': '文化遗产保护',
+                'insight-p1': '需要前瞻性规划，平衡保护与发展的关系，公众参与至关重要',
+                'insight-title-2': '可持续发展',
+                'insight-p2': '功能分区、多中心结构、生态保护是现代城市规划的核心理念',
+                'insight-title-3': '国际经验',
+                'insight-p3': '罗马、京都、福州三坊七巷等案例提供了不同模式的借鉴',
+                'conclusion-title-main': '历史的启示',
+                'conclusion-content': '北京1950年代的城市规划大讨论是一面镜子，反映了现代化进程中文化遗产保护与城市发展之间的永恒矛盾。这一历史选择告诉我们：城市规划不仅是技术问题，更是政治、经济、社会和文化因素的综合考量。真正的智慧在于找到保护与发展之间的平衡点，为子孙后代留下既有文化底蕴又充满活力的城市空间。',
+                'footer-text': '© 2400011605 YeNan，PKU | 历史的教训值得我们永远铭记'
+            },
+            'en': {
+                'logo-text': 'Beijing 1950s Urban Planning Debate',
+                'nav-background': 'Historical Background',
+                'nav-problems': 'Old City Issues',
+                'nav-proposals': 'Planning Proposals',
+                'nav-analysis': 'Success and Failure Analysis',
+                'nav-legacy': 'Historical Impact',
+                'hero-title': 'Heritage or Modernization?',
+                'hero-subtitle': 'Historical Insights from Beijing\'s 1950s Urban Planning Debate',
+                'section-background': 'Historical Background',
+                'card-title-1': 'Urban Structure of the Ming-Qing Ancient Capital',
+                'card-p1': 'After the peaceful liberation in 1949, Beijing, as the capital of New China, faced severe challenges. A large number of institutions flooded in, causing a serious shortage of office and residential space, with illegal buildings scattered everywhere. The core question for this ancient capital with nearly 600 years of history was: <strong>Where should the central administrative region be located?</strong>',
+                'stat-label-1': 'Million Population (1949)',
+                'stat-label-2': 'km City Wall System',
+                'stat-label-3': '㎡ Per Capita Living Area',
+                'stat-label-4': 'Million People/km² Population Density',
+                'card-p2': 'The old city\'s infrastructure was severely outdated: drainage systems were antiquated, and water and electricity supplies were unstable. Meanwhile, the city walls and barbican designs severely restricted traffic, with narrow gates becoming daily congestion points. The industrial base was weak, with an industrial output value of only 167.7 million yuan in 1949—merely 1/15 of Shanghai\'s—making it a typical consumption-oriented city.',
+                'section-problems': 'Deficiencies of the Old City Structure',
+                'card-title-2': 'Severely Outdated Infrastructure',
+                'card-p3': 'Beijing in 1949 faced severe urban construction challenges. Drainage systems were outdated, water and electricity supplies were unstable, and per capita living space was only 3.31 square meters, far below modern standards.',
+                'timeline-title-1': 'Traffic Congestion',
+                'timeline-p1': 'City walls and barbican designs severely restricted traffic, with narrow gates becoming daily congestion points',
+                'timeline-title-2': 'Housing Crisis',
+                'timeline-p2': 'Population density reached 28,500 people/km², with nearly one-third of workers lacking housing',
+                'timeline-title-3': 'Weak Industrial Base',
+                'timeline-p3': 'Industrial output value was only 167.7 million yuan, merely 1/15 of Shanghai\'s, making it a typical consumption city',
+                'section-proposals': 'Two Major Planning Proposals',
+                'proposal-title-1': 'Liang-Chen Proposal (1950)',
+                'proposal-desc-1': 'Proposed by Liang Sicheng ("Father of Modern Chinese Architecture") and Chen Zhanxiang, with the core concept of <strong>"Separation of old and new, complete protection."</strong>',
+                'proposal-core-1': 'Core Propositions:',
+                'proposal-point-1': 'Locate the central administrative district in the western suburbs (Princess Fen-Yuetan area)',
+                'proposal-point-2': 'Preserve the entire old city as a "historical museum"',
+                'proposal-point-3': 'Retain the city walls and transform them into a ring park',
+                'proposal-point-4': 'Clear functional zoning: separate administrative, industrial, cultural, commercial, and residential areas',
+                'proposal-reasons-1': 'Core Reasons:',
+                'proposal-reason-1': '<strong>Heritage value first</strong>: The old city of Beijing is a unique masterpiece of art; construction means destruction',
+                'proposal-reason-2': '<strong>Economic calculation</strong>: The cost of renovating and updating infrastructure in the old city is higher than building anew in the western suburbs',
+                'proposal-reason-3': '<strong>Long-term consideration</strong>: Reserve space for future urban development and avoid congestion',
+                'tag-1': 'Cultural Heritage Protection',
+                'tag-2': 'Reasonable Functional Zoning',
+                'proposal-title-2': 'Soviet Experts\' Plan (1949)',
+                'proposal-desc-2': 'Led by Soviet experts, with the core concept of <strong>"Modernization centered on the old city."</strong>',
+                'proposal-core-2': 'Core Propositions:',
+                'proposal-point-5': 'Locate the central administrative region at Tiananmen Square and the center of the old city',
+                'proposal-point-6': 'Modernize and utilize existing urban infrastructure',
+                'proposal-point-7': 'Widen Chang\'an Avenue to 100 meters and demolish parts of the city walls',
+                'proposal-point-8': 'Adopt national-style architecture to reflect socialist characteristics',
+                'proposal-reasons-2': 'Core Reasons:',
+                'proposal-reason-4': '<strong>Political considerations</strong>: Tiananmen had become a symbol of the new regime; the administrative center should be located here to demonstrate legitimacy',
+                'proposal-reason-5': '<strong>Economic reality</strong>: Utilizing existing infrastructure allows for faster and more cost-effective construction',
+                'proposal-reason-6': '<strong>Pragmatism</strong>: Immediately meet office needs while improving living conditions for residents in the old city',
+                'tag-3': 'Utilize Existing Resources',
+                'tag-4': 'High Economic Efficiency',
+                'highlight-title': 'The overlooked economic reality:',
+                'highlight-content': 'The Liang-Chen proposal assumed that "no construction = old city can be maintained," but in reality, even without adding administrative functions, the modernization of the old city itself (water, electricity, sewage, roads) was urgent and required huge investment. The state could not simultaneously afford both the "western suburban new city" and "old city modernization." Placing the administrative center in the old city was the only practical choice to solve administrative office needs and promote old city renovation with one investment.',
+                'quote-text': 'Liang Sicheng once said: "Beijing\'s city walls are among the greatest artistic masterpieces in the world." However, this historical treasure was eventually demolished in 1957 to make way for urban modernization.',
+                'section-analysis': 'Why Did the Liang-Chen Proposal Fail?',
+                'card-title-3': 'Advantages and Disadvantages of the Liang-Chen Proposal',
+                'table-th-1': 'Aspect',
+                'table-th-2': 'Advantages',
+                'table-th-3': 'Disadvantages',
+                'table-td-1': '<strong>Cultural Protection</strong>',
+                'table-td-2': 'Complete preservation of the old city\'s historical features',
+                'table-td-3': 'Insufficient political sensitivity',
+                'table-td-4': '<strong>Urban Planning</strong>',
+                'table-td-5': 'Scientific and reasonable functional zoning',
+                'table-td-6': 'High economic costs',
+                'table-td-7': '<strong>Economic Benefits</strong>',
+                'table-td-8': 'Long-term sustainable development',
+                'table-td-9': 'Massive initial investment',
+                'table-td-10': '<strong>Political Factors</strong>',
+                'table-td-11': 'Reflects modern civilization concepts',
+                'table-td-12': 'Considered detached from the masses',
+                'card-title-4': 'Political and Economic Considerations for the Final Choice',
+                'card-p4': 'New China in the 1950s faced multiple pressures:',
+                'grid-title-1': 'Political Factors',
+                'grid-item-1': 'The Korean War was about to break out, with defense spending accounting for 48% of fiscal expenditure',
+                'grid-item-2': 'Locating the central government around the symbolic Tiananmen Square was a political declaration to consolidate the new regime',
+                'grid-item-3': 'Moving to the western suburban area planned during the Japanese invasion would easily be interpreted as "despising the people of the old city"',
+                'grid-item-4': 'Liang Sicheng and Chen Zhanxiang had insufficient understanding of political complexity',
+                'grid-title-2': 'Economic Factors',
+                'grid-item-5': 'Limited national resources made it impossible to undertake two major projects simultaneously',
+                'grid-item-6': 'Old city renovation was a more urgent need',
+                'grid-item-7': 'Utilizing existing infrastructure allowed for faster and more cost-effective construction',
+                'grid-item-8': 'Placing the administrative center in the old city was the only practical choice to solve administrative office needs and promote old city renovation with one investment',
+                'card-title-5': 'Why Did the Liang-Chen Proposal Fail?',
+                'sub-title-1': 'Overwhelming Political Logic',
+                'sub-p1': 'The Korean War was imminent, with defense spending accounting for 48% of the national budget. The country lacked the time and financial resources to build a new "capital" in the western suburbs over 20 years. Placing the central government around the symbolic Tiananmen Square was a political declaration to consolidate the new regime.',
+                'sub-p2': 'Moving to the western suburban area planned during the Japanese invasion would easily be interpreted as "despising the people of the old city," which was extremely unfavorable politically.',
+                'sub-title-2': 'Overlooked Cost of Old City Modernization',
+                'sub-p3': 'As mentioned above, with limited national resources, it was impossible to undertake two major projects simultaneously. Old city renovation was the more urgent need.',
+                'sub-title-3': 'Conflict Between Ideals and Reality',
+                'sub-p4': 'Liang Sicheng and Chen Zhanxiang had insufficient understanding of political complexity. For example, they viewed Tiananmen Square merely as a "square" or "celebration center" rather than as the supreme political symbol.',
+                'sub-p5': 'In the context of the Cold War, concentrating central authorities in the western suburbs posed significant air defense security risks.',
+                'quote-text-2': '"Beijing\'s city walls are among the greatest artistic masterpieces in the world." — Liang Sicheng',
+                'section-legacy': 'Historical Impact and Modern Insights',
+                'card-title-6': 'Short-term Impact',
+                'card-p5': 'In 1957, 15 city gates were demolished, the administrative center was established in the old city, and industrial zones were laid out in the eastern and western suburbs. While this choice solved the immediate housing problem, it also planted the seeds for future urban development challenges.',
+                'stat-label-5': 'City Gates Demolished',
+                'stat-label-6': 'Year of Gate Demolition',
+                'stat-label-7': 'People/km² (2009 Density)',
+                'card-title-7': 'Long-term Development Impact',
+                'card-p6': 'The single-center development model led to severe "urban diseases":',
+                'long-term-li-1': '<strong>Traffic congestion:</strong> In 2009, the population density in the core area reached 22,849 people/km²',
+                'long-term-li-2': '<strong>Housing shortage:</strong> Continuous population growth pressure since the 1950s',
+                'long-term-li-3': '<strong>Environmental pollution:</strong> Industrial and residential mixing led to declining environmental quality',
+                'long-term-li-4': '<strong>Cultural loss:</strong> Irreversible demolition of historical buildings',
+                'card-p7': 'In recent years, Beijing has gradually alleviated these problems by constructing sub-centers, ring expressways, and satellite cities. However, Liang Sicheng\'s prophecy seems to be becoming reality.',
+                'card-title-8': 'Modern Response Strategies',
+                'card-p8': 'In recent years, Beijing has gradually alleviated these problems by constructing sub-centers, ring expressways, and satellite cities. The urban structure has shifted from "single-center expansion" to "multi-core development," forming a pattern of "central axis + ring lines + multi-cores."',
+                'conclusion-title-1': 'Historical Insights',
+                'conclusion-p1': '<strong>Urban planning is first a political and social issue, followed by technical and aesthetic considerations.</strong>',
+                'conclusion-p2': 'Historical regrets often stem from the helplessness of "not being able to have both," but they also provide a mirror for later reflection and improvement.',
+                'conclusion-title-2': 'True Wisdom',
+                'conclusion-p3': 'No planning can be separated from its specific historical context and resource constraints. Beijing\'s choice in the 1950s was inevitable under specific historical conditions. It was not a complete failure of heritage protection but rather opened a complex path of transformation through utilization and seeking balance in development.',
+                'conclusion-title-3': 'Development Balance',
+                'conclusion-p4': '<strong>True wisdom lies in seeking new balances at different stages of development:</strong> From "demolishing the old and building the new" to "protective renewal," and then to "relieving non-capital functions," it reflects continuous efforts to adjust the relationship between protection and development.',
+                'quote-text-3': '"You will definitely regret it! By then, what you build will be fake antiques!" — Liang Sicheng\'s prophecy',
+                'section-insight': 'Modern Insights and Reflections',
+                'insight-title-1': 'Cultural Heritage Protection',
+                'insight-p1': 'Requires forward-looking planning, balancing protection and development, with public participation being crucial',
+                'insight-title-2': 'Sustainable Development',
+                'insight-p2': 'Functional zoning, multi-center structure, and ecological protection are core concepts in modern urban planning',
+                'insight-title-3': 'International Experience',
+                'insight-p3': 'Cases such as Rome, Kyoto, and Fuzhou Sanfang Qixiang provide different models for reference',
+                'conclusion-title-main': 'Historical Insights',
+                'conclusion-content': 'Beijing\'s 1950s urban planning debate serves as a mirror, reflecting the eternal conflict between cultural heritage protection and urban development in the process of modernization. This historical choice tells us: urban planning is not only a technical issue but also a comprehensive consideration of political, economic, social, and cultural factors. True wisdom lies in finding the balance point between protection and development, leaving a city space that has both cultural heritage and vitality for future generations.',
+                'footer-text': '© 2400011605 YeNan, PKU | Historical lessons are worth remembering forever'
+            }
+        };
+
+        let currentLang = 'zh';
+        const langToggle = document.getElementById('langToggle');
+        
+        // 切换语言
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            langToggle.textContent = currentLang === 'zh' ? '中文 / English' : 'Chinese / 英文';
+            updateContent();
+        });
+        
+        // 更新内容
+        function updateContent() {
+            const trans = translations[currentLang];
+            
+            // 更新logo文本
+            document.getElementById('logo-text').textContent = trans['logo-text'];
+            
+            // 更新导航链接
+            document.getElementById('nav-background').textContent = trans['nav-background'];
+            document.getElementById('nav-problems').textContent = trans['nav-problems'];
+            document.getElementById('nav-proposals').textContent = trans['nav-proposals'];
+            document.getElementById('nav-analysis').textContent = trans['nav-analysis'];
+            document.getElementById('nav-legacy').textContent = trans['nav-legacy'];
+            
+            // 更新主标题
+            document.getElementById('hero-title').textContent = trans['hero-title'];
+            document.getElementById('hero-subtitle').textContent = trans['hero-subtitle'];
+            
+            // 更新各部分标题
+            document.getElementById('section-background').textContent = trans['section-background'];
+            document.getElementById('section-problems').textContent = trans['section-problems'];
+            document.getElementById('section-proposals').textContent = trans['section-proposals'];
+            document.getElementById('section-analysis').textContent = trans['section-analysis'];
+            document.getElementById('section-legacy').textContent = trans['section-legacy'];
+            document.getElementById('section-insight').textContent = trans['section-insight'];
+            
+            // 更新卡片内容
+            document.getElementById('card-title-1').textContent = trans['card-title-1'];
+            document.getElementById('card-p1').innerHTML = trans['card-p1'];
+            document.getElementById('stat-label-1').textContent = trans['stat-label-1'];
+            document.getElementById('stat-label-2').textContent = trans['stat-label-2'];
+            document.getElementById('stat-label-3').textContent = trans['stat-label-3'];
+            document.getElementById('stat-label-4').textContent = trans['stat-label-4'];
+            document.getElementById('card-p2').textContent = trans['card-p2'];
+            
+            document.getElementById('card-title-2').textContent = trans['card-title-2'];
+            document.getElementById('card-p3').textContent = trans['card-p3'];
+            document.getElementById('timeline-title-1').textContent = trans['timeline-title-1'];
+            document.getElementById('timeline-p1').textContent = trans['timeline-p1'];
+            document.getElementById('timeline-title-2').textContent = trans['timeline-title-2'];
+            document.getElementById('timeline-p2').textContent = trans['timeline-p2'];
+            document.getElementById('timeline-title-3').textContent = trans['timeline-title-3'];
+            document.getElementById('timeline-p3').textContent = trans['timeline-p3'];
+            
+            // 更新规划方案部分
+            document.getElementById('proposal-title-1').textContent = trans['proposal-title-1'];
+            document.getElementById('proposal-desc-1').innerHTML = trans['proposal-desc-1'];
+            document.getElementById('proposal-core-1').textContent = trans['proposal-core-1'];
+            document.getElementById('proposal-point-1').textContent = trans['proposal-point-1'];
+            document.getElementById('proposal-point-2').textContent = trans['proposal-point-2'];
+            document.getElementById('proposal-point-3').textContent = trans['proposal-point-3'];
+            document.getElementById('proposal-point-4').textContent = trans['proposal-point-4'];
+            document.getElementById('proposal-reasons-1').textContent = trans['proposal-reasons-1'];
+            document.getElementById('proposal-reason-1').innerHTML = trans['proposal-reason-1'];
+            document.getElementById('proposal-reason-2').innerHTML = trans['proposal-reason-2'];
+            document.getElementById('proposal-reason-3').innerHTML = trans['proposal-reason-3'];
+            document.getElementById('tag-1').textContent = trans['tag-1'];
+            document.getElementById('tag-2').textContent = trans['tag-2'];
+            
+            document.getElementById('proposal-title-2').textContent = trans['proposal-title-2'];
+            document.getElementById('proposal-desc-2').innerHTML = trans['proposal-desc-2'];
+            document.getElementById('proposal-core-2').textContent = trans['proposal-core-2'];
+            document.getElementById('proposal-point-5').textContent = trans['proposal-point-5'];
+            document.getElementById('proposal-point-6').textContent = trans['proposal-point-6'];
+            document.getElementById('proposal-point-7').textContent = trans['proposal-point-7'];
+            document.getElementById('proposal-point-8').textContent = trans['proposal-point-8'];
+            document.getElementById('proposal-reasons-2').textContent = trans['proposal-reasons-2'];
+            document.getElementById('proposal-reason-4').innerHTML = trans['proposal-reason-4'];
+            document.getElementById('proposal-reason-5').innerHTML = trans['proposal-reason-5'];
+            document.getElementById('proposal-reason-6').innerHTML = trans['proposal-reason-6'];
+            document.getElementById('tag-3').textContent = trans['tag-3'];
+            document.getElementById('tag-4').textContent = trans['tag-4'];
+            
+            // 更新高亮部分
+            document.getElementById('highlight-title').innerHTML = trans['highlight-title'];
+            document.getElementById('highlight-content').innerHTML = trans['highlight-content'];
+            document.getElementById('quote-text').innerHTML = trans['quote-text'];
+            
+            // 更新分析部分
+            document.getElementById('card-title-3').textContent = trans['card-title-3'];
+            document.getElementById('table-th-1').textContent = trans['table-th-1'];
+            document.getElementById('table-th-2').textContent = trans['table-th-2'];
+            document.getElementById('table-th-3').textContent = trans['table-th-3'];
+            document.getElementById('table-td-1').innerHTML = trans['table-td-1'];
+            document.getElementById('table-td-2').innerHTML = trans['table-td-2'];
+            document.getElementById('table-td-3').innerHTML = trans['table-td-3'];
+            document.getElementById('table-td-4').innerHTML = trans['table-td-4'];
+            document.getElementById('table-td-5').innerHTML = trans['table-td-5'];
+            document.getElementById('table-td-6').innerHTML = trans['table-td-6'];
+            document.getElementById('table-td-7').innerHTML = trans['table-td-7'];
+            document.getElementById('table-td-8').innerHTML = trans['table-td-8'];
+            document.getElementById('table-td-9').innerHTML = trans['table-td-9'];
+            document.getElementById('table-td-10').innerHTML = trans['table-td-10'];
+            document.getElementById('table-td-11').innerHTML = trans['table-td-11'];
+            document.getElementById('table-td-12').innerHTML = trans['table-td-12'];
+            
+            document.getElementById('card-title-4').textContent = trans['card-title-4'];
+            document.getElementById('card-p4').textContent = trans['card-p4'];
+            document.getElementById('grid-title-1').textContent = trans['grid-title-1'];
+            document.getElementById('grid-item-1').textContent = trans['grid-item-1'];
+            document.getElementById('grid-item-2').textContent = trans['grid-item-2'];
+            document.getElementById('grid-item-3').textContent = trans['grid-item-3'];
+            document.getElementById('grid-item-4').textContent = trans['grid-item-4'];
+            document.getElementById('grid-title-2').textContent = trans['grid-title-2'];
+            document.getElementById('grid-item-5').textContent = trans['grid-item-5'];
+            document.getElementById('grid-item-6').textContent = trans['grid-item-6'];
+            document.getElementById('grid-item-7').textContent = trans['grid-item-7'];
+            document.getElementById('grid-item-8').textContent = trans['grid-item-8'];
+            
+            document.getElementById('card-title-5').textContent = trans['card-title-5'];
+            document.getElementById('sub-title-1').textContent = trans['sub-title-1'];
+            document.getElementById('sub-p1').innerHTML = trans['sub-p1'];
+            document.getElementById('sub-p2').innerHTML = trans['sub-p2'];
+            document.getElementById('sub-title-2').textContent = trans['sub-title-2'];
+            document.getElementById('sub-p3').innerHTML = trans['sub-p3'];
+            document.getElementById('sub-title-3').textContent = trans['sub-title-3'];
+            document.getElementById('sub-p4').innerHTML = trans['sub-p4'];
+            document.getElementById('sub-p5').innerHTML = trans['sub-p5'];
+            document.getElementById('quote-text-2').innerHTML = trans['quote-text-2'];
+            
+            // 更新历史影响部分
+            document.getElementById('card-title-6').textContent = trans['card-title-6'];
+            document.getElementById('card-p5').textContent = trans['card-p5'];
+            document.getElementById('stat-label-5').textContent = trans['stat-label-5'];
+            document.getElementById('stat-label-6').textContent = trans['stat-label-6'];
+            document.getElementById('stat-label-7').textContent = trans['stat-label-7'];
+            
+            document.getElementById('card-title-7').textContent = trans['card-title-7'];
+            document.getElementById('card-p6').textContent = trans['card-p6'];
+            document.getElementById('long-term-li-1').innerHTML = trans['long-term-li-1'];
+            document.getElementById('long-term-li-2').innerHTML = trans['long-term-li-2'];
+            document.getElementById('long-term-li-3').innerHTML = trans['long-term-li-3'];
+            document.getElementById('long-term-li-4').innerHTML = trans['long-term-li-4'];
+            document.getElementById('card-p7').textContent = trans['card-p7'];
+            
+            document.getElementById('card-title-8').textContent = trans['card-title-8'];
+            document.getElementById('card-p8').textContent = trans['card-p8'];
+            document.getElementById('conclusion-title-1').textContent = trans['conclusion-title-1'];
+            document.getElementById('conclusion-p1').innerHTML = trans['conclusion-p1'];
+            document.getElementById('conclusion-p2').innerHTML = trans['conclusion-p2'];
+            document.getElementById('conclusion-title-2').textContent = trans['conclusion-title-2'];
+            document.getElementById('conclusion-p3').innerHTML = trans['conclusion-p3'];
+            document.getElementById('conclusion-title-3').textContent = trans['conclusion-title-3'];
+            document.getElementById('conclusion-p4').innerHTML = trans['conclusion-p4'];
+            document.getElementById('quote-text-3').innerHTML = trans['quote-text-3'];
+            
+            // 更新现代启示部分
+            document.getElementById('insight-title-1').textContent = trans['insight-title-1'];
+            document.getElementById('insight-p1').textContent = trans['insight-p1'];
+            document.getElementById('insight-title-2').textContent = trans['insight-title-2'];
+            document.getElementById('insight-p2').textContent = trans['insight-p2'];
+            document.getElementById('insight-title-3').textContent = trans['insight-title-3'];
+            document.getElementById('insight-p3').textContent = trans['insight-p3'];
+            
+            // 更新结论部分
+            document.getElementById('conclusion-title-main').textContent = trans['conclusion-title-main'];
+            document.getElementById('conclusion-content').innerHTML = trans['conclusion-content'];
+            
+            // 更新页脚
+            document.getElementById('footer-text').textContent = trans['footer-text'];
+        }
+    </script>
+</body>
+</html>
